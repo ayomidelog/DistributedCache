@@ -1,0 +1,107 @@
+version: '3.8'
+
+services:
+  cache-node-1:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ID=node-1
+      - PORT=3001
+      - NODE_ENV=production
+      - REDIS_HOST=redis-1
+      - REDIS_PORT=6379
+      - PEER_NODES=node-2:cache-node-2:3001,node-3:cache-node-3:3001,node-4:cache-node-4:3001,node-5:cache-node-5:3001
+    depends_on:
+      - redis-1
+
+  cache-node-2:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "3002:3001"
+    environment:
+      - NODE_ID=node-2
+      - PORT=3001
+      - NODE_ENV=production
+      - REDIS_HOST=redis-2
+      - REDIS_PORT=6379
+      - PEER_NODES=node-1:cache-node-1:3001,node-3:cache-node-3:3001,node-4:cache-node-4:3001,node-5:cache-node-5:3001
+    depends_on:
+      - redis-2
+
+  cache-node-3:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "3003:3001"
+    environment:
+      - NODE_ID=node-3
+      - PORT=3001
+      - NODE_ENV=production
+      - REDIS_HOST=redis-3
+      - REDIS_PORT=6379
+      - PEER_NODES=node-1:cache-node-1:3001,node-2:cache-node-2:3001,node-4:cache-node-4:3001,node-5:cache-node-5:3001
+    depends_on:
+      - redis-3
+
+  cache-node-4:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "3004:3001"
+    environment:
+      - NODE_ID=node-4
+      - PORT=3001
+      - NODE_ENV=production
+      - REDIS_HOST=redis-4
+      - REDIS_PORT=6379
+      - PEER_NODES=node-1:cache-node-1:3001,node-2:cache-node-2:3001,node-3:cache-node-3:3001,node-5:cache-node-5:3001
+    depends_on:
+      - redis-4
+
+  cache-node-5:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "3005:3001"
+    environment:
+      - NODE_ID=node-5
+      - PORT=3001
+      - NODE_ENV=production
+      - REDIS_HOST=redis-5
+      - REDIS_PORT=6379
+      - PEER_NODES=node-1:cache-node-1:3001,node-2:cache-node-2:3001,node-3:cache-node-3:3001,node-4:cache-node-4:3001
+    depends_on:
+      - redis-5
+
+  redis-1:
+    image: redis:7-alpine
+    ports:
+      - "6381:6379"
+
+  redis-2:
+    image: redis:7-alpine
+    ports:
+      - "6382:6379"
+
+  redis-3:
+    image: redis:7-alpine
+    ports:
+      - "6383:6379"
+
+  redis-4:
+    image: redis:7-alpine
+    ports:
+      - "6384:6379"
+
+  redis-5:
+    image: redis:7-alpine
+    ports:
+      - "6385:6379"

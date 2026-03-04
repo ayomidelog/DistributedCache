@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dis-cache-config
+  namespace: dis-cache
+data:
+  NODE_ENV: "production"
+  NODE_COUNT: "5"
+  REPLICA_COUNT: "2"
+  VIRTUAL_NODES: "150"
+  LOG_LEVEL: "info"
+  BASE_PORT: "3001"

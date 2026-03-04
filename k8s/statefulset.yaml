@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: dis-cache
+  namespace: dis-cache
+spec:
+  serviceName: dis-cache-headless
+  replicas: 5
+  selector:
+    matchLabels:
+      app: dis-cache
+  template:
+    metadata:
+      labels:
+        app: dis-cache
+    spec:
+      containers:
+        - name: dis-cache
+          image: dis-cache:latest
+          ports:
+            - containerPort: 3001
+              name: http
+          env:
+            - name: NODE_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: PORT
+              value: "3001"
+          envFrom:
+            - configMapRef:
+                name: dis-cache-config
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3001
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3001
+            initialDelaySeconds: 5
+            periodSeconds: 5
